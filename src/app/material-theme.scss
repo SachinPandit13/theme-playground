@@ -73,7 +73,7 @@ $light-theme: mat.define-light-theme(
           background: $primary-palette,
           //   card: mat.get-color-from-palette($surface-palette, 100),
           //   app-bar: mat.get-color-from-palette($surface-palette, 100),
-          //   hover: mat.get-color-from-palette($surface-palette, 200),,,,,,,,,,,,,,,,,,,,,,
+          //   hover: mat.get-color-from-palette($surface-palette, 200),,,,,,,,,,,,,,,,,,,,,,,,
         ),
     ),
     typography: theme.$solar-typography,
@@ -96,7 +96,7 @@ $dark-theme: mat.define-dark-theme(
         background: $primary-palette,
         // card: mat.get-color-from-palette($surface-palette, 900),
         // app-bar: mat.get-color-from-palette($surface-palette, 800),
-        // hover: mat.get-color-from-palette($surface-palette, 700),,,,,,,,,,,,,,,,,,,,,,
+        // hover: mat.get-color-from-palette($surface-palette, 700),,,,,,,,,,,,,,,,,,,,,,,,
       ),
 
       on-background: mat.get-color-from-palette($dark-bg, 500),
@@ -124,16 +124,14 @@ $dark-theme: mat.define-dark-theme(
   //   --app-surface: #{mat.get-color-from-palette($surface-palette, 900)};
 
   /* optional semantic tokens from primary/accent */
-  --primary-main: #{pal($primary-palette, 500)};
-  --accent-main: #{pal($accent-palette, A200)};
 
   /*Card container*/
-  .mat-mdc-card,
-  .mat-mdc-dialog-surface,
-  .mat-mdc-menu-surface {
-    background-color: var(--app-surface) !important;
-    color: var(--app-fg) !important;
-  }
+  // .mat-mdc-card,
+  // .mat-mdc-dialog-surface,
+  // .mat-mdc-menu-surface {
+  //   background-color: var(--app-surface) !important;
+  //   color: var(--app-fg) !important;
+  // }
 
   /* Action colors for chips/light theme */
   @each $name, $color in theme.$solar-action-light-colors {
@@ -162,40 +160,47 @@ $dark-theme: mat.define-dark-theme(
 
   --primary-main: #{pal($dark-primary, 700)};
   --accent-main: #{pal($dark-accent, A200)};
-  .mat-mdc-card,
-  .mat-mdc-dialog-surface,
-  .mat-mdc-menu-surface {
-    background-color: var(--app-surface) !important;
-    color: var(--app-fg) !important;
-  }
-  //table override
-  .mat-mdc-table {
-    background-color: var(--app-surface) !important;
-    color: var(--app-fg) !important;
-  }
-  //input-field
-  .mat-mdc-text-field-wrapper {
-    background-color: var(--app-surface) !important;
-    color: var(--app-fg) !important;
-  }
+  --primary-main: #{pal($primary-palette, 500)};
+  --accent-main: #{pal($accent-palette, A200)};
 
-  //expansion panel
-  .mat-expansion-panel {
-    background-color: var(--app-surface) !important;
-    color: var(--app-fg) !important;
-  }
+  --mat-sys-surface: #{mat.get-color-from-palette($dark-bg, 900)} !important;
+  --mat-sys-on-surface: #{mat.get-color-from-palette($dark-primary, 50)}!important;
+  --mat-sys-background: #{mat.get-color-from-palette($dark-bg, 900)}!important;
+  --mat-sys-on-background: #{mat.get-color-from-palette($dark-primary, 50)}!important;
+  // .mat-mdc-card,
+  // .mat-mdc-dialog-surface,
+  // .mat-mdc-menu-surface {
+  //   background-color: var(--app-surface) !important;
+  //   color: var(--app-fg) !important;
+  // }
+  // //table override
+  // .mat-mdc-table {
+  //   background-color: var(--app-surface) !important;
+  //   color: var(--app-fg) !important;
+  // }
+  // //input-field
+  // .mat-mdc-text-field-wrapper {
+  //   background-color: var(--app-surface) !important;
+  //   color: var(--app-fg) !important;
+  // }
 
-  //mat-calendar
-  .mat-calendar {
-    background-color: var(--app-surface) !important;
-    color: var(--app-fg) !important;
-  }
+  // //expansion panel
+  // .mat-expansion-panel {
+  //   background-color: var(--app-surface) !important;
+  //   color: var(--app-fg) !important;
+  // }
 
-  //tooltip above
-  .mat-mdc-select-panel-above div.mat-mdc-select-panel {
-    background-color: var(--app-surface) !important;
-    color: var(--app-fg) !important;
-  }
+  // //mat-calendar
+  // .mat-calendar {
+  //   background-color: var(--app-surface) !important;
+  //   color: var(--app-fg) !important;
+  // }
+
+  // //tooltip above
+  // .mat-mdc-select-panel-above div.mat-mdc-select-panel {
+  //   background-color: var(--app-surface) !important;
+  //   color: var(--app-fg) !important;
+  // }
   /* Action colors for chips/dark theme */
   @each $name, $color in theme.$solar-action-colors {
     --#{$name}-bg: #{$color};
