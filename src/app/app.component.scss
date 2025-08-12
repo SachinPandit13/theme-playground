@@ -1,0 +1,19 @@
+.spacer {
+  flex: 1 1 auto;
+}
+mat-card {
+  max-width: 720px;
+}
+.app-shell {
+  min-height: 100vh;
+  max-width: auto;
+  display: flex;
+  flex-direction: column;
+}
+.example-margin {
+  margin: 0 12px;
+}
+
+.chip-dynamic {
+  color: var(--chip-text) !important;
+}

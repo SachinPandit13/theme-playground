@@ -1,0 +1,683 @@
+@use "@angular/material" as mat;
+
+$green-palette: (
+  50: #e8f5e9,
+  100: #c8e6c9,
+  200: #a5d6a7,
+  300: #81c784,
+  400: #66bb6a,
+  500: #4caf50,
+  600: #43a047,
+  700: #388e3c,
+  800: #2e7d32,
+  900: #1b5e20,
+  A100: #b9f6ca,
+  A200: #69f0ae,
+  A400: #00e676,
+  A700: #00c853,
+);
+
+$solar-surface-color: (
+  50: #fcfcfd,
+  100: #f7f8fb,
+  200: #eef2f7,
+  300: #8399ba,
+  400: #8197b9,
+  500: #7a8ead,
+  600: #7c8fac,
+  700: #33425c,
+  800: #2a3547,
+  900: #263141,
+  950: #202936,
+
+  contrast: (
+    50: rgba(0, 0, 0, 0.87),
+    // light bg → dark text
+    100: rgba(0, 0, 0, 0.87),
+    200: rgba(0, 0, 0, 0.87),
+    300: white,
+    // darker bg → white text
+    400: white,
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+    950: white,
+  ),
+);
+
+$solar-surface-palette: mat.define-palette($solar-surface-color, 900, 300, 700);
+$solar-primary-color: (
+  50: #ecf2ff,
+  100: #cedbff,
+  200: #aec3ff,
+  300: #8eabff,
+  400: #7599ff,
+  500: #5d87ff,
+  600: #557fff,
+  700: #4b74ff,
+  800: #416aff,
+  900: #3057ff,
+  A100: #ffffff,
+  A200: #ffffff,
+  A400: #dbe1ff,
+  A700: #c2ccff,
+  contrast: (
+    50: #000000,
+    100: #000000,
+    200: #000000,
+    300: #000000,
+    400: #000000,
+    500: #fffcfc,
+    600: #000000,
+    700: #ffffff,
+    800: #ffffff,
+    900: #ffffff,
+    A100: #4b8a53,
+    A200: #000000,
+    A400: #000000,
+    A700: #000000,
+  ),
+);
+$solar-primary-palette: mat.define-palette($solar-primary-color, 500, 100, 700);
+/* For use in src/lib/core/theming/_palette.scss */
+$solar-secondary-color: (
+  50: #e8f7ff,
+  100: #c8ecff,
+  200: #a4dfff,
+  300: #80d2ff,
+  400: #64c8ff,
+  500: #49beff,
+  600: #42b8ff,
+  700: #39afff,
+  800: #31a7ff,
+  900: #2199ff,
+  A100: #ffffff,
+  A200: #ffffff,
+  A400: #d0e8ff,
+  A700: #b7dcff,
+  contrast: (
+    50: #000000,
+    100: #000000,
+    200: #000000,
+    300: #ffffff,
+    400: #000000,
+    500: #ffffff,
+    600: #000000,
+    700: #ffffff,
+    800: #000000,
+    900: #000000,
+    A100: #000000,
+    A200: #000000,
+    A400: #000000,
+    A700: #000000,
+  ),
+);
+$solar-secondary-palette: mat.define-palette(
+  $solar-secondary-color,
+  500,
+  300,
+  700
+);
+
+/* For use in src/lib/core/theming/_palette.scss */
+$solar-warn-color: (
+  50: #feebe5,
+  100: #fdccbf,
+  200: #fcaa94,
+  300: #fa8869,
+  400: #f96f49,
+  500: #f85529,
+  600: #f74e24,
+  700: #f6441f,
+  800: #f53b19,
+  900: #f32a0f,
+  A100: #ffffff,
+  A200: #ffedeb,
+  A400: #ffbfb8,
+  A700: #ffa89f,
+  contrast: (
+    50: #000000,
+    100: #000000,
+    200: #000000,
+    300: #000000,
+    400: #000000,
+    500: #ffffff,
+    600: #ffffff,
+    700: #ffffff,
+    800: #ffffff,
+    900: #ffffff,
+    A100: #000000,
+    A200: #000000,
+    A400: #000000,
+    A700: #000000,
+  ),
+);
+$solar-warn-palette: mat.define-palette($solar-warn-color, 500, 700, 900);
+
+$solar-action-colors: (
+  color-green: #16ca82,
+  color-yellow: #ffbf00,
+  color-orange: #ff8200,
+  color-red: #e23d28,
+  color-darkred: #b31b1b,
+  color-blue: #539bff,
+);
+
+$solar-action-light-colors: (
+  color-green: #dafbee,
+  color-yellow: #fff5d6,
+  color-orange: #ffe1c2,
+  color-red: #fadfdb,
+  color-darkred: #fadcdc,
+  color-blue: #ebf3fe,
+);
+
+/*
+ Custom defaults
+*/
+$solar-iconsax-font-family: "iconsax";
+$solar-default-font-family: "Nunito";
+$solar-default-font-size: 14;
+$solar-default-font-weight: 400;
+$solar-default-font-style: normal;
+$solar-default-border-radius: 10;
+$solar-default-icon-size: 18;
+$solar-default-stroke-width: 10;
+
+/* ----------------------------
+ Responsive typography tokens
+ ---------------------------- */
+
+/* breakpoint helpers  */
+// @mixin ht-portrait {
+//   @media (max-width: 839.98px) and (orientation: portrait) {
+//     @content;
+//   }
+// }
+// @mixin big-desktop {
+//   @media (min-width: 1600px) {
+//     @content;
+//   }
+// }
+// /* detect retina / high DPI (optional) */
+// @mixin high-dpr {
+//   @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+//     @content;
+//   }
+// }
+
+/* Correct way to use CSS variables for responsive typography:
+  Define the CSS variables for the root font sizes. These will be used by the browser at runtime.
+*/
+// :root {
+//   --fs-base: #{$solar-default-font-size}px;
+//   --fs-h1: calc(var(--fs-base) + 12px);
+//   --fs-h2: calc(var(--fs-base) + 10px);
+//   --fs-h3: calc(var(--fs-base) + 8px);
+//   --fs-h4: calc(var(--fs-base) + 6px);
+//   --fs-h5: calc(var(--fs-base) + 1px);//4px
+//   --fs-h6: calc(var(--fs-base) + 2px);
+//   --fs-subtitle-1: calc(var(--fs-base) + 2px);
+//   --fs-subtitle-2: calc(var(--fs-base) + 2px);
+//   --fs-body-1: calc(var(--fs-base) + 2px);
+//   --fs-body-2: var(--fs-base);
+//   --fs-caption: calc(var(--fs-base) - 2px);
+//   --fs-button: var(--fs-base);
+// }
+
+// /* small screens / handset portrait — reduce base by 1px (you can tweak) */
+// @include ht-portrait {
+//   :root {
+//     --fs-base: #{$solar-default-font-size - 5}px;
+//   }
+// }
+
+// /* big desktop (e.g. large monitors) — bump base */
+// @include big-desktop {
+//   :root {
+//     --fs-base: #{$solar-default-font-size + 1}px;
+//   }
+// }
+
+// /* optional: tweak for high DPI devices (Mac Retina) */
+// @include high-dpr {
+//   :root {
+//     --fs-base: calc(var(--fs-base) - 5px);
+//   }
+// }
+
+/*
+ Customized typography levels
+ Ref: https://v15.material.angular.dev/guide/typography#typography-levels
+
+ IMPORTANT: These must be SCSS values that can be evaluated at COMPILE TIME.
+ The responsive logic will be handled by the CSS variables defined above, which
+ will override these values on the elements themselves at RUNTIME.
+*/
+// $solar-typography: mat.define-typography-config(
+//   $font-family: $solar-default-font-family,
+//   $headline-1:
+//     mat.define-typography-level(
+//       $font-size: #{$solar-default-font-size + 12}px,
+//     ),
+//   $headline-2:
+//     mat.define-typography-level(
+//       $font-size: #{$solar-default-font-size + 10}px,
+//     ),
+//   $headline-3:
+//     mat.define-typography-level(
+//       $font-size: #{$solar-default-font-size + 8}px,
+//     ),
+//   $headline-4:
+//     mat.define-typography-level(
+//       $font-size: #{$solar-default-font-size + 6}px,
+//     ),
+//   $headline-5:
+//     mat.define-typography-level(
+//       $font-size: #{$solar-default-font-size + 1}px, //4px
+//     ),
+//   $headline-6:
+//     mat.define-typography-level(
+//       $font-size: #{$solar-default-font-size + 2}px,
+//     ),
+//   $subtitle-1:
+//     mat.define-typography-level(
+//       $font-size: #{$solar-default-font-size + 2}px,
+//     ),
+//   $subtitle-2:
+//     mat.define-typography-level(
+//       $font-size: #{$solar-default-font-size + 2}px,
+//       $font-weight: 500,
+//     ),
+//   $body-1:
+//     mat.define-typography-level(
+//       $font-size: #{$solar-default-font-size + 2}px,
+//     ),
+//   $body-2:
+//     mat.define-typography-level(
+//       $font-size: #{$solar-default-font-size}px,
+//     ),
+//   $caption:
+//     mat.define-typography-level(
+//       $font-size: #{$solar-default-font-size - 2}px,
+//       $font-weight: 400,
+//     ),
+//   $button:
+//     mat.define-typography-level(
+//       $font-size: #{$solar-default-font-size}px,
+//       $font-weight: 500,
+//     ),
+// );
+
+/* ----------------------------
+ Responsive breakpoints
+ ---------------------------- */
+
+$breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1600px,
+);
+
+// Breakpoint mixins
+@mixin mobile-only {
+  @media (max-width: 575.98px) {
+    @content;
+  }
+}
+
+@mixin tablet-portrait {
+  @media (min-width: 576px) and (max-width: 767.98px) {
+    @content;
+  }
+}
+
+@mixin tablet-landscape {
+  @media (min-width: 768px) and (max-width: 991.98px) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: 992px) and (max-width: 1199.98px) {
+    @content;
+  }
+}
+
+@mixin large-desktop {
+  @media (min-width: 1200px) and (max-width: 1599.98px) {
+    @content;
+  }
+}
+
+@mixin extra-large-desktop {
+  @media (min-width: 1600px) {
+    @content;
+  }
+}
+
+// Orientation mixins
+@mixin portrait {
+  @media (orientation: portrait) {
+    @content;
+  }
+}
+
+@mixin landscape {
+  @media (orientation: landscape) {
+    @content;
+  }
+}
+
+// High DPI
+@mixin high-dpr {
+  @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    @content;
+  }
+}
+
+/* ----------------------------
+ Typography scale configuration
+ ---------------------------- */
+
+// Base font sizes for different breakpoints
+$base-font-sizes: (
+  mobile: 8px,
+  tablet: 13px,
+  desktop: 14px,
+  large-desktop: 15px,
+  extra-large: 16px,
+);
+
+// Typography scale multipliers
+$type-scale: (
+  h1: 2.5,
+  // ~40px on desktop
+  h2: 2,
+  // ~32px on desktop
+  h3: 1.75,
+  // ~28px on desktop
+  h4: 1.5,
+  // ~24px on desktop
+  h5: 1.25,
+  // ~20px on desktop
+  h6: 1.125,
+  // ~18px on desktop
+  subtitle-1: 1.125,
+  subtitle-2: 1,
+  body-1: 1,
+  body-2: 0.875,
+  caption: 0.75,
+  button: 0.875,
+);
+
+/* ----------------------------
+ Responsive CSS Custom Properties
+ ---------------------------- */
+
+:root {
+  // Default (mobile first)
+  --fs-base: #{map-get($base-font-sizes, mobile)};
+  --fs-h1: calc(var(--fs-base) * #{map-get($type-scale, h1)});
+  --fs-h2: calc(var(--fs-base) * #{map-get($type-scale, h2)});
+  --fs-h3: calc(var(--fs-base) * #{map-get($type-scale, h3)});
+  --fs-h4: calc(var(--fs-base) * #{map-get($type-scale, h4)});
+  --fs-h5: calc(var(--fs-base) * #{map-get($type-scale, h5)});
+  --fs-h6: calc(var(--fs-base) * #{map-get($type-scale, h6)});
+  --fs-subtitle-1: calc(var(--fs-base) * #{map-get($type-scale, subtitle-1)});
+  --fs-subtitle-2: calc(var(--fs-base) * #{map-get($type-scale, subtitle-2)});
+  --fs-body-1: calc(var(--fs-base) * #{map-get($type-scale, body-1)});
+  --fs-body-2: calc(var(--fs-base) * #{map-get($type-scale, body-2)});
+  --fs-caption: calc(var(--fs-base) * #{map-get($type-scale, caption)});
+  --fs-button: calc(var(--fs-base) * #{map-get($type-scale, button)});
+}
+
+// Tablet
+@include tablet-portrait {
+  :root {
+    --fs-base: #{map-get($base-font-sizes, tablet)};
+  }
+}
+
+@include tablet-landscape {
+  :root {
+    --fs-base: #{map-get($base-font-sizes, tablet)};
+  }
+}
+
+// Desktop
+@include desktop {
+  :root {
+    --fs-base: #{map-get($base-font-sizes, desktop)};
+  }
+}
+
+// Large desktop
+@include large-desktop {
+  :root {
+    --fs-base: #{map-get($base-font-sizes, large-desktop)};
+  }
+}
+
+// Extra large desktop
+@include extra-large-desktop {
+  :root {
+    --fs-base: #{map-get($base-font-sizes, extra-large)};
+  }
+}
+
+// Reduce font size slightly on high DPI screens for better readability
+@include high-dpr {
+  :root {
+    --fs-base: calc(var(--fs-base) * 0.95);
+  }
+}
+
+/* ----------------------------
+ Material Typography Configuration
+ ---------------------------- */
+
+// Base typography config using desktop values as fallback
+$solar-typography: mat.define-typography-config(
+  $font-family: $solar-default-font-family,
+  $headline-1:
+    mat.define-typography-level(
+      $font-size:
+        calc(
+          #{map-get($base-font-sizes, mobile)} * #{map-get($type-scale, h1)}
+        ),
+      $font-weight: 300,
+      $line-height: 1.2,
+    ),
+  $headline-2:
+    mat.define-typography-level(
+      $font-size:
+        calc(
+          #{map-get($base-font-sizes, mobile)} * #{map-get($type-scale, h2)}
+        ),
+      $font-weight: 300,
+      $line-height: 1.25,
+    ),
+  $headline-3:
+    mat.define-typography-level(
+      $font-size:
+        calc(
+          #{map-get($base-font-sizes, mobile)} * #{map-get($type-scale, h3)}
+        ),
+      $font-weight: 400,
+      $line-height: 1.3,
+    ),
+  $headline-4:
+    mat.define-typography-level(
+      $font-size:
+        calc(
+          #{map-get($base-font-sizes, mobile)} * #{map-get($type-scale, h4)}
+        ),
+      $font-weight: 400,
+      $line-height: 1.35,
+    ),
+  $headline-5:
+    mat.define-typography-level(
+      $font-size:
+        calc(
+          #{map-get($base-font-sizes, mobile)} * #{map-get($type-scale, h5)}
+        ),
+      $font-weight: 500,
+      $line-height: 1.4,
+    ),
+  $headline-6:
+    mat.define-typography-level(
+      $font-size:
+        calc(
+          #{map-get($base-font-sizes, mobile)} * #{map-get($type-scale, h6)}
+        ),
+      $font-weight: 500,
+      $line-height: 1.4,
+    ),
+  $subtitle-1:
+    mat.define-typography-level(
+      $font-size:
+        calc(
+          #{map-get($base-font-sizes, mobile)} * #{map-get(
+              $type-scale,
+              subtitle-1
+            )}
+        ),
+      $font-weight: 400,
+      $line-height: 1.5,
+    ),
+  $subtitle-2:
+    mat.define-typography-level(
+      $font-size:
+        calc(
+          #{map-get($base-font-sizes, mobile)} * #{map-get(
+              $type-scale,
+              subtitle-2
+            )}
+        ),
+      $font-weight: 500,
+      $line-height: 1.5,
+    ),
+  $body-1:
+    mat.define-typography-level(
+      $font-size:
+        calc(
+          #{map-get($base-font-sizes, mobile)} * #{map-get(
+              $type-scale,
+              body-1
+            )}
+        ),
+      $font-weight: 400,
+      $line-height: 1.5,
+    ),
+  $body-2:
+    mat.define-typography-level(
+      $font-size:
+        calc(
+          #{map-get($base-font-sizes, mobile)} * #{map-get(
+              $type-scale,
+              body-2
+            )}
+        ),
+      $font-weight: 400,
+      $line-height: 1.5,
+    ),
+  $caption:
+    mat.define-typography-level(
+      $font-size:
+        calc(
+          #{map-get($base-font-sizes, mobile)} * #{map-get(
+              $type-scale,
+              caption
+            )}
+        ),
+      $font-weight: 400,
+      $line-height: 1.4,
+    ),
+  $button:
+    mat.define-typography-level(
+      $font-size:
+        calc(
+          #{map-get($base-font-sizes, mobile)} * #{map-get(
+              $type-scale,
+              button
+            )}
+        ),
+      $font-weight: 500,
+      $line-height: 1.4,
+    ),
+);
+
+/* ----------------------------
+ Typography utility classes
+ ---------------------------- */
+
+// Override Material typography with responsive values
+.mat-h1,
+.mat-headline-1,
+h1 {
+  font-size: var(--fs-h1) !important;
+}
+
+.mat-h2,
+.mat-headline-2,
+h2 {
+  font-size: var(--fs-h2) !important;
+}
+
+.mat-h3,
+.mat-headline-3,
+h3 {
+  font-size: var(--fs-h3) !important;
+}
+
+.mat-h4,
+.mat-headline-4,
+h4 {
+  font-size: var(--fs-h4) !important;
+}
+
+.mat-h5,
+.mat-headline-5,
+h5 {
+  font-size: var(--fs-h5) !important;
+}
+
+.mat-h6,
+.mat-headline-6,
+h6 {
+  font-size: var(--fs-h6) !important;
+}
+
+.mat-subtitle-1 {
+  font-size: var(--fs-subtitle-1) !important;
+}
+
+.mat-subtitle-2 {
+  font-size: var(--fs-subtitle-2) !important;
+}
+
+.mat-body-1,
+.mat-body {
+  font-size: var(--fs-body-1) !important;
+}
+
+.mat-body-2 {
+  font-size: var(--fs-body-2) !important;
+}
+
+.mat-caption {
+  font-size: var(--fs-caption) !important;
+}
+
+.mat-button,
+.mat-raised-button,
+.mat-stroked-button,
+.mat-flat-button {
+  font-size: var(--fs-button) !important;
+}

@@ -1,1 +1,13 @@
 /* You can add global styles to this file, and also import other style files */
+@use "app/material-theme.scss" as *;
+
+body {
+  background: var(--app-bg);
+  color: var(--app-fg);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.app-shell {
+  background: var(--app-bg);
+  min-height: 100vh;
+}
